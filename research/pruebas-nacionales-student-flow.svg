@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1360" font-family="'Inter', 'Helvetica Neue', sans-serif">
+  <!--
+    Pruebas Nacionales — "Tienes Talento" RCT
+    Student-journey flow diagram with 3-way branch at eligibility cutoff
+    Source: docs/research/2026-05-17-pruebas-nacionales-tienes-talento-rct/
+    Box widths sized so text has ≥ 30px padding on each side at title font size.
+  -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F2B56"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FF4D54"/>
+    </marker>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#050933" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="header-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F7FC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <style>
+      .stage-pill { font-size: 13px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.06em; }
+      .stage-pill-label { font-size: 14px; font-weight: 700; fill: #050933; }
+      .module-title { font-size: 16px; font-weight: 600; fill: #FFFFFF; }
+      .module-title-dark { font-size: 16px; font-weight: 600; fill: #050933; }
+      .module-id { font-size: 12px; font-weight: 500; fill: rgba(255,255,255,0.78); }
+      .module-id-dark { font-size: 12px; font-weight: 500; fill: #4A5478; }
+      .module-sub { font-size: 12.5px; font-weight: 500; fill: rgba(255,255,255,0.92); }
+      .module-sub-dark { font-size: 12.5px; font-weight: 500; fill: #2C3553; }
+      .header-title { font-size: 26px; font-weight: 700; fill: #050933; letter-spacing: -0.01em; }
+      .header-sub { font-size: 14px; font-weight: 500; fill: #6E7191; }
+      .arm-label { font-size: 13px; font-weight: 700; fill: #050933; }
+      .arm-n { font-size: 12px; font-weight: 600; fill: #4A5478; font-style: italic; }
+      .legend-text { font-size: 12px; font-weight: 500; fill: #1F2B56; }
+      .callout-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.02em; }
+      .callout-body { font-size: 13px; font-weight: 500; fill: rgba(255,255,255,0.95); }
+      .callout-eq { font-size: 12.5px; font-weight: 700; fill: #FFD166; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+      .common { fill: #050933; }
+      .t-arm { fill: #557AFF; }
+      .c-arm { fill: #8B96D9; }
+      .ne-arm { fill: #DDE2F0; stroke: #8B96D9; stroke-width: 1.5; }
+      .router { fill: #FF4D54; }
+      .line { stroke: #1F2B56; stroke-width: 2; fill: none; }
+      .line-red { stroke: #FF4D54; stroke-width: 2.2; fill: none; }
+      .line-soft { stroke: #8B96D9; stroke-width: 1.8; fill: none; stroke-dasharray: 6 5; }
+      .timeline { stroke: #D9DBE9; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- ===== BACKGROUND ===== -->
+  <rect x="0" y="0" width="1120" height="1360" fill="#FBFBFD"/>
+
+  <!-- ===== HEADER ===== -->
+  <rect x="0" y="0" width="1120" height="86" fill="url(#header-bg)"/>
+  <text x="40" y="38" class="header-title">"Tienes Talento" — Student Journey</text>
+  <text x="40" y="62" class="header-sub">RCT + Sharp RD · Pruebas Nacionales DR · ~10-minute mobile flow · n ≈ 12,000 RCT + RD comparison</text>
+  <line x1="0" y1="86" x2="1120" y2="86" stroke="#D9DBE9" stroke-width="1"/>
+
+  <!-- ===== STAGE TIMELINE (left) ===== -->
+  <line x1="48" y1="135" x2="48" y2="1200" class="timeline"/>
+
+  <!-- center column boxes are 380 wide, centered at x=560 (so x=370-750) -->
+  <!-- branch columns: T at x=70-360 (w=290), C at x=415-705 (w=290), NE at x=760-1050 (w=290) -->
+
+  <!-- ===== STAGE 1: Welcome (common) ===== -->
+  <circle cx="48" cy="155" r="16" fill="#050933"/>
+  <text x="48" y="160" text-anchor="middle" class="stage-pill">1</text>
+  <text x="76" y="160" class="stage-pill-label">Bienvenida</text>
+
+  <g filter="url(#lift)">
+    <rect x="370" y="125" width="380" height="74" rx="12" class="common"/>
+  </g>
+  <text x="560" y="155" text-anchor="middle" class="module-title">Welcome · Identity · Consent</text>
+  <text x="560" y="178" text-anchor="middle" class="module-id">pn-welcome → pn-consent</text>
+
+  <line x1="560" y1="199" x2="560" y2="227" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 2: Intro + Predict (common) ===== -->
+  <circle cx="48" cy="257" r="16" fill="#050933"/>
+  <text x="48" y="262" text-anchor="middle" class="stage-pill">2</text>
+  <text x="76" y="262" class="stage-pill-label">Predicción</text>
+
+  <g filter="url(#lift)">
+    <rect x="370" y="227" width="380" height="74" rx="12" class="common"/>
+  </g>
+  <text x="560" y="257" text-anchor="middle" class="module-title">Intro Video · Predict ×6</text>
+  <text x="560" y="280" text-anchor="middle" class="module-id">pn-intro-video → pn-predict-*</text>
+
+  <line x1="560" y1="301" x2="560" y2="329" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 3: Aspirations + bot (common) ===== -->
+  <circle cx="48" cy="359" r="16" fill="#050933"/>
+  <text x="48" y="364" text-anchor="middle" class="stage-pill">3</text>
+  <text x="76" y="364" class="stage-pill-label">Intereses</text>
+
+  <g filter="url(#lift)">
+    <rect x="370" y="329" width="380" height="74" rx="12" class="common"/>
+  </g>
+  <text x="560" y="359" text-anchor="middle" class="module-title">Aspirations · Interests Bot</text>
+  <text x="560" y="382" text-anchor="middle" class="module-id">pn-aspirations → pn-interests-bot</text>
+
+  <line x1="560" y1="403" x2="560" y2="431" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 4: Reveal (common) ===== -->
+  <circle cx="48" cy="461" r="16" fill="#050933"/>
+  <text x="48" y="466" text-anchor="middle" class="stage-pill">4</text>
+  <text x="76" y="466" class="stage-pill-label">Revelación</text>
+
+  <g filter="url(#lift)">
+    <rect x="370" y="431" width="380" height="74" rx="12" class="common"/>
+  </g>
+  <text x="560" y="461" text-anchor="middle" class="module-title">Reveal · Math + Lang Percentiles</text>
+  <text x="560" y="484" text-anchor="middle" class="module-id">pn-reveal-math · pn-reveal-lang</text>
+
+  <line x1="560" y1="505" x2="560" y2="533" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 5a: Router diamond (made wider so text fits) ===== -->
+  <circle cx="48" cy="610" r="16" fill="#FF4D54"/>
+  <text x="48" y="615" text-anchor="middle" class="stage-pill">5</text>
+  <text x="76" y="615" class="stage-pill-label">Ramificación</text>
+
+  <g filter="url(#lift)">
+    <polygon points="560,533 730,610 560,687 390,610" class="router"/>
+  </g>
+  <text x="560" y="592" text-anchor="middle" class="callout-title">pn-calc + router</text>
+  <text x="560" y="614" text-anchor="middle" class="callout-body">maxPercentile ≥ 80?</text>
+  <text x="560" y="634" text-anchor="middle" class="callout-body">treatment_arm = T or C?</text>
+
+  <!-- Branch arrows: to T (left), C (center), NE (right) -->
+  <!-- T column center x=215, top of T box y=740 -->
+  <path d="M 458 645 L 250 740" class="line-red" marker-end="url(#arrow-red)"/>
+  <!-- C column center x=560 -->
+  <line x1="560" y1="687" x2="560" y2="740" class="line-red" marker-end="url(#arrow-red)"/>
+  <!-- NE column center x=905 -->
+  <path d="M 662 645 L 870 740" class="line-red" marker-end="url(#arrow-red)"/>
+
+  <!-- Randomization indicator on T/C fork -->
+  <circle cx="380" cy="708" r="18" fill="#FFFFFF" stroke="#FF4D54" stroke-width="2.4"/>
+  <text x="380" y="714" text-anchor="middle" font-size="16" font-weight="700" fill="#FF4D54">R</text>
+  <text x="380" y="743" text-anchor="middle" class="arm-n">randomized 50/50</text>
+
+  <!-- Sample-size labels on each branch -->
+  <text x="215" y="724" text-anchor="middle" class="arm-n">n ≈ 6,000</text>
+  <text x="560" y="724" text-anchor="middle" class="arm-n">n ≈ 6,000</text>
+  <text x="905" y="724" text-anchor="middle" class="arm-n">n ≈ 16,800</text>
+
+  <!-- ===== STAGE 5b: Branched arms ===== -->
+  <!-- T arm column: x=70-360 (w=290) -->
+  <g filter="url(#lift)">
+    <rect x="70" y="740" width="290" height="86" rx="12" class="t-arm"/>
+  </g>
+  <text x="215" y="770" text-anchor="middle" class="module-title">¡Tienes Talento, {name}!</text>
+  <text x="215" y="791" text-anchor="middle" class="module-sub">identity affirmation · top {X}% framing</text>
+  <text x="215" y="813" text-anchor="middle" class="module-id">pn-tienes-talento</text>
+
+  <line x1="215" y1="826" x2="215" y2="858" class="line" marker-end="url(#arrow)"/>
+
+  <g filter="url(#lift)">
+    <rect x="70" y="858" width="290" height="86" rx="12" class="t-arm"/>
+  </g>
+  <text x="215" y="888" text-anchor="middle" class="module-title">Tier-Matched Video</text>
+  <text x="215" y="909" text-anchor="middle" class="module-sub">top 1% · 5% · 10% · 20%</text>
+  <text x="215" y="931" text-anchor="middle" class="module-id">pn-video-top-{1|5|10|20}</text>
+
+  <!-- C arm column: x=415-705 (w=290) -->
+  <g filter="url(#lift)">
+    <rect x="415" y="740" width="290" height="86" rx="12" class="c-arm"/>
+  </g>
+  <text x="560" y="770" text-anchor="middle" class="module-title">Tus oportunidades, {name}</text>
+  <text x="560" y="791" text-anchor="middle" class="module-sub">neutral framing — no affirmation</text>
+  <text x="560" y="813" text-anchor="middle" class="module-id">pn-eligible-control</text>
+
+  <!-- NE arm column: x=760-1050 (w=290) -->
+  <g filter="url(#lift)">
+    <rect x="760" y="740" width="290" height="86" rx="12" class="ne-arm"/>
+  </g>
+  <text x="905" y="770" text-anchor="middle" class="module-title-dark">Cada puntaje es</text>
+  <text x="905" y="791" text-anchor="middle" class="module-title-dark">un punto de partida</text>
+  <text x="905" y="817" text-anchor="middle" class="module-id-dark">pn-not-eligible</text>
+
+  <!-- ===== STAGE 6: Apply Steps (T + C merge) ===== -->
+  <circle cx="48" cy="1000" r="16" fill="#050933"/>
+  <text x="48" y="1005" text-anchor="middle" class="stage-pill">6</text>
+  <text x="76" y="1005" class="stage-pill-label">Aplicar</text>
+
+  <!-- T-bottom (215, 944) curves to top-left of Apply (440, 980) -->
+  <path d="M 215 944 C 215 980, 380 970, 430 980" class="line" marker-end="url(#arrow)"/>
+  <!-- C-bottom (560, 826) straight to top of Apply -->
+  <line x1="560" y1="826" x2="560" y2="980" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Apply box: w=580, x=270-850, centered at 560 -->
+  <g filter="url(#lift)">
+    <rect x="270" y="980" width="580" height="76" rx="12" class="common"/>
+  </g>
+  <text x="560" y="1012" text-anchor="middle" class="module-title">Apply Steps Guide · 4 numbered steps · MESCyT</text>
+  <text x="560" y="1036" text-anchor="middle" class="module-id">pn-apply → pn-apply-steps</text>
+
+  <line x1="560" y1="1056" x2="560" y2="1090" class="line" marker-end="url(#arrow)"/>
+
+  <!-- NE bypass: from NE-bottom (905, 826) curving down and left into top-right of Coach (840, 1090) -->
+  <path d="M 905 826 C 905 980, 880 1060, 840 1090" class="line-soft" marker-end="url(#arrow)"/>
+  <text x="930" y="940" class="arm-n" fill="#6E7191" font-style="italic">bypass apply</text>
+
+  <!-- ===== STAGE 7: AI Coach (3-way merge) ===== -->
+  <circle cx="48" cy="1135" r="16" fill="#050933"/>
+  <text x="48" y="1140" text-anchor="middle" class="stage-pill">7</text>
+  <text x="76" y="1140" class="stage-pill-label">Coach</text>
+
+  <!-- Coach: w=620, x=250-870, centered at 560 -->
+  <g filter="url(#lift)">
+    <rect x="250" y="1090" width="620" height="92" rx="12" class="common"/>
+  </g>
+  <text x="560" y="1122" text-anchor="middle" class="module-title">AI Coach · personalized institution suggestions</text>
+  <text x="560" y="1146" text-anchor="middle" class="module-id">pn-coach (botProfile: general)</text>
+  <text x="560" y="1170" text-anchor="middle" class="module-sub" fill="#FFD166" font-weight="700">📍 Primary outcome captured here</text>
+
+  <line x1="560" y1="1182" x2="560" y2="1212" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 8: Certificate ===== -->
+  <circle cx="48" cy="1235" r="16" fill="#050933"/>
+  <text x="48" y="1240" text-anchor="middle" class="stage-pill">8</text>
+  <text x="76" y="1240" class="stage-pill-label">Cierre</text>
+
+  <g filter="url(#lift)">
+    <rect x="370" y="1212" width="380" height="66" rx="12" class="common"/>
+  </g>
+  <text x="560" y="1240" text-anchor="middle" class="module-title">Certificate · Final Thank-You</text>
+  <text x="560" y="1262" text-anchor="middle" class="module-id">pn-certificate → pn-final</text>
+
+  <!-- ===== Estimands callout (bottom band) ===== -->
+  <rect x="0" y="1300" width="1120" height="60" fill="#050933"/>
+  <line x1="0" y1="1300" x2="1120" y2="1300" stroke="#FF4D54" stroke-width="3"/>
+
+  <text x="40" y="1326" class="callout-title">RCT</text>
+  <text x="90" y="1326" class="callout-eq">β_RCT = E[Y(T) − Y(C) | p ≥ 80]</text>
+  <text x="90" y="1348" class="callout-body">→ identity-affirmation effect, holding info + frictions constant</text>
+
+  <text x="600" y="1326" class="callout-title">RD</text>
+  <text x="640" y="1326" class="callout-eq">τ_RD = lim Y(p↓80) − lim Y(p↑80)</text>
+  <text x="640" y="1348" class="callout-body">→ eligible-arm bundle effect at the cutoff</text>
+
+  <!-- ===== Inline legend (top-right, smaller, repositioned to avoid header overlap) ===== -->
+  <g transform="translate(800, 100)">
+    <rect x="0" y="0" width="290" height="78" rx="10" fill="#FFFFFF" stroke="#D9DBE9" stroke-width="1"/>
+    <text x="14" y="20" class="arm-label" font-size="12">Path color</text>
+    <rect x="14" y="28" width="16" height="13" rx="3" class="common"/>
+    <text x="36" y="38" class="legend-text">common</text>
+    <rect x="98" y="28" width="16" height="13" rx="3" class="t-arm"/>
+    <text x="120" y="38" class="legend-text">T arm</text>
+    <rect x="170" y="28" width="16" height="13" rx="3" class="c-arm"/>
+    <text x="192" y="38" class="legend-text">C arm</text>
+    <rect x="14" y="50" width="16" height="13" rx="3" class="ne-arm"/>
+    <text x="36" y="60" class="legend-text">not eligible</text>
+    <polygon points="98,50 110,50 116,57 110,63 98,63 92,57" class="router"/>
+    <text x="120" y="60" class="legend-text">router</text>
+    <circle cx="187" cy="57" r="7" fill="#FFFFFF" stroke="#FF4D54" stroke-width="1.7"/>
+    <text x="187" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#FF4D54">R</text>
+    <text x="200" y="60" class="legend-text">random</text>
+  </g>
+
+</svg>

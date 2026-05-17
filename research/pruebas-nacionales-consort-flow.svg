@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1380" font-family="'Inter', 'Helvetica Neue', sans-serif">
+  <!--
+    Pruebas Nacionales — "Tienes Talento" RCT
+    CONSORT-style enrollment, randomization, and analysis flow
+    Companion to pruebas-nacionales-student-flow.svg
+    All sample sizes are pre-trial projections from PAP chapter 6.
+    Stratification metadata moved to side-annotation card so the
+    randomization diamond's interior text fits inside its narrowing walls.
+  -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F2B56"/>
+    </marker>
+    <marker id="arrow-excl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B8425C"/>
+    </marker>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#050933" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="header-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F7FC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <style>
+      .header-title { font-size: 26px; font-weight: 700; fill: #050933; letter-spacing: -0.01em; }
+      .header-sub { font-size: 14px; font-weight: 500; fill: #6E7191; }
+      .stage-label { font-size: 13px; font-weight: 700; fill: #6E7191; letter-spacing: 0.08em; }
+      .node-title { font-size: 16px; font-weight: 600; fill: #050933; }
+      .node-title-light { font-size: 16px; font-weight: 600; fill: #FFFFFF; }
+      .node-n { font-size: 22px; font-weight: 700; fill: #050933; font-variant-numeric: tabular-nums; }
+      .node-n-light { font-size: 22px; font-weight: 700; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+      .node-sub { font-size: 12.5px; font-weight: 500; fill: #4A5478; }
+      .node-sub-light { font-size: 12.5px; font-weight: 500; fill: rgba(255,255,255,0.88); }
+      .excl-label { font-size: 12px; font-weight: 600; fill: #B8425C; }
+      .excl-n { font-size: 13px; font-weight: 700; fill: #B8425C; font-variant-numeric: tabular-nums; }
+      .arm-tag { font-size: 13px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.05em; }
+      .estimand-label { font-size: 14px; font-weight: 700; fill: #050933; }
+      .equation { font-size: 13px; font-weight: 700; fill: #1F2B56; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+      .footnote { font-size: 12px; font-style: italic; fill: #6E7191; }
+      .annotation-title { font-size: 12px; font-weight: 700; fill: #050933; letter-spacing: 0.04em; }
+      .annotation-body { font-size: 12px; font-weight: 500; fill: #2C3553; }
+      .line { stroke: #1F2B56; stroke-width: 1.8; fill: none; }
+      .line-excl { stroke: #B8425C; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+      .line-thick { stroke: #050933; stroke-width: 2.6; fill: none; }
+      .line-soft { stroke: #8B96D9; stroke-width: 1.4; fill: none; stroke-dasharray: 4 4; }
+      .box-outline { fill: #FFFFFF; stroke: #1F2B56; stroke-width: 1.6; }
+      .box-tarm { fill: #557AFF; }
+      .box-carm { fill: #8B96D9; }
+      .box-ne { fill: #DDE2F0; stroke: #8B96D9; stroke-width: 1.6; }
+      .box-final-t { fill: #050933; }
+      .box-final-c { fill: #050933; }
+    </style>
+  </defs>
+
+  <!-- ===== BACKGROUND ===== -->
+  <rect x="0" y="0" width="1120" height="1380" fill="#FBFBFD"/>
+
+  <!-- ===== HEADER ===== -->
+  <rect x="0" y="0" width="1120" height="86" fill="url(#header-bg)"/>
+  <text x="40" y="38" class="header-title">Enrollment, Randomization, and Analytic Samples</text>
+  <text x="40" y="62" class="header-sub">CONSORT-style flow · pre-trial projections from PAP chapter 6 · primary outcome P1 measured at AI coach</text>
+  <line x1="0" y1="86" x2="1120" y2="86" stroke="#D9DBE9" stroke-width="1"/>
+
+  <!-- ===== STAGE LABELS (left) ===== -->
+  <line x1="48" y1="135" x2="48" y2="1220" stroke="#D9DBE9" stroke-width="2"/>
+  <text x="48" y="135" class="stage-label">ENROLLMENT</text>
+  <text x="48" y="465" class="stage-label">ALLOCATION</text>
+  <text x="48" y="845" class="stage-label">FOLLOW-UP</text>
+  <text x="48" y="1080" class="stage-label">ANALYSIS</text>
+
+  <!-- Layout: main column centered at x=560, w=520 (x=300-820). Side annotations on right (x=890+). -->
+
+  <!-- ===== STAGE 1: Cohort ===== -->
+  <g filter="url(#lift)">
+    <rect x="300" y="115" width="520" height="84" rx="12" class="box-outline"/>
+  </g>
+  <text x="560" y="143" text-anchor="middle" class="node-title">Pruebas Nacionales cohort 2026</text>
+  <text x="560" y="178" text-anchor="middle" class="node-n">n ≈ 140,000</text>
+
+  <line x1="560" y1="199" x2="560" y2="237" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Exclusion: not eligible (split to RD comparison) -->
+  <path d="M 820 237 L 930 237" class="line-excl" marker-end="url(#arrow-excl)"/>
+  <g>
+    <rect x="930" y="200" width="170" height="76" rx="8" fill="#FFF5F7" stroke="#B8425C" stroke-width="1"/>
+    <text x="943" y="220" class="excl-label">RD comparison group</text>
+    <text x="943" y="236" class="excl-label">(below threshold)</text>
+    <text x="943" y="258" class="excl-n">n ≈ 84,000</text>
+    <text x="943" y="272" class="footnote">used in sharp-RD</text>
+  </g>
+
+  <!-- ===== STAGE 2: Eligible ===== -->
+  <g filter="url(#lift)">
+    <rect x="300" y="237" width="520" height="86" rx="12" class="box-outline"/>
+  </g>
+  <text x="560" y="266" text-anchor="middle" class="node-title">Eligible (max percentile ≥ 80)</text>
+  <text x="560" y="302" text-anchor="middle" class="node-n">n ≈ 56,000</text>
+
+  <line x1="560" y1="323" x2="560" y2="361" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Exclusion: not reached -->
+  <path d="M 820 361 L 930 361" class="line-excl" marker-end="url(#arrow-excl)"/>
+  <g>
+    <rect x="930" y="324" width="170" height="76" rx="8" fill="#FFF5F7" stroke="#B8425C" stroke-width="1"/>
+    <text x="943" y="344" class="excl-label">Excluded — not</text>
+    <text x="943" y="360" class="excl-label">reached</text>
+    <text x="943" y="382" class="excl-n">n ≈ 39,200</text>
+    <text x="943" y="396" class="footnote">~30% link coverage</text>
+  </g>
+
+  <!-- ===== STAGE 3: Link distributed ===== -->
+  <g filter="url(#lift)">
+    <rect x="300" y="361" width="520" height="86" rx="12" class="box-outline"/>
+  </g>
+  <text x="560" y="391" text-anchor="middle" class="node-title">Link distributed via WhatsApp/SMS</text>
+  <text x="560" y="426" text-anchor="middle" class="node-n">n ≈ 16,800</text>
+
+  <line x1="560" y1="447" x2="560" y2="490" class="line-thick" marker-end="url(#arrow)"/>
+
+  <!-- Exclusion: didn't open + declined consent -->
+  <path d="M 820 490 L 930 490" class="line-excl" marker-end="url(#arrow-excl)"/>
+  <g>
+    <rect x="930" y="455" width="170" height="86" rx="8" fill="#FFF5F7" stroke="#B8425C" stroke-width="1"/>
+    <text x="943" y="475" class="excl-label">Excluded</text>
+    <text x="943" y="497" class="excl-n">n ≈ 3,234</text>
+    <text x="943" y="514" class="footnote">didn't open (15%)</text>
+    <text x="943" y="529" class="footnote">+ declined (5%)</text>
+  </g>
+
+  <!-- ===== STAGE 4: Randomization (text fits inside diamond) ===== -->
+  <g filter="url(#lift)">
+    <polygon points="560,490 730,575 560,660 390,575" fill="#FF4D54"/>
+  </g>
+  <text x="560" y="555" text-anchor="middle" class="arm-tag" font-size="16">RANDOMIZED</text>
+  <text x="560" y="595" text-anchor="middle" class="node-n-light" font-size="22">n ≈ 13,566</text>
+
+  <!-- Stratification annotation card (next to diamond, not inside) -->
+  <g>
+    <rect x="930" y="555" width="170" height="92" rx="8" fill="#FFFFFF" stroke="#D9DBE9" stroke-width="1"/>
+    <text x="943" y="575" class="annotation-title">STRATIFICATION</text>
+    <line x1="943" y1="581" x2="1087" y2="581" stroke="#D9DBE9" stroke-width="1"/>
+    <text x="943" y="598" class="annotation-body">region (~10 cells)</text>
+    <text x="943" y="615" class="annotation-body">× gender (F/M/n)</text>
+    <text x="943" y="632" class="annotation-body">× score-band (4)</text>
+    <text x="943" y="649" class="footnote">block size 4 · seeded</text>
+  </g>
+  <path d="M 730 575 L 930 575" class="line-soft"/>
+
+  <!-- Split arrows to T and C -->
+  <path d="M 450 615 L 250 700" class="line-thick" marker-end="url(#arrow)"/>
+  <path d="M 670 615 L 870 700" class="line-thick" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 5: Allocated to arms ===== -->
+  <!-- T arm: x=110-410 (w=300), C arm: x=710-1010 (w=300) -->
+  <g filter="url(#lift)">
+    <rect x="110" y="700" width="300" height="88" rx="12" class="box-tarm"/>
+  </g>
+  <text x="260" y="728" text-anchor="middle" class="arm-tag" font-size="15">ALLOCATED → T</text>
+  <text x="260" y="757" text-anchor="middle" class="node-n-light">n ≈ 6,783</text>
+  <text x="260" y="779" text-anchor="middle" class="node-sub-light">Tienes Talento + tier video</text>
+
+  <g filter="url(#lift)">
+    <rect x="710" y="700" width="300" height="88" rx="12" class="box-carm"/>
+  </g>
+  <text x="860" y="728" text-anchor="middle" class="arm-tag" font-size="15">ALLOCATED → C</text>
+  <text x="860" y="757" text-anchor="middle" class="node-n-light">n ≈ 6,783</text>
+  <text x="860" y="779" text-anchor="middle" class="node-sub-light">eligible-control framing</text>
+
+  <line x1="260" y1="788" x2="260" y2="822" class="line" marker-end="url(#arrow)"/>
+  <line x1="860" y1="788" x2="860" y2="822" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Mid-flow attrition boxes -->
+  <g filter="url(#lift)">
+    <rect x="110" y="822" width="300" height="84" rx="12" class="box-outline"/>
+  </g>
+  <text x="260" y="850" text-anchor="middle" class="node-title">Reached coach (primary)</text>
+  <text x="260" y="885" text-anchor="middle" class="node-n">n ≈ 5,766</text>
+
+  <g filter="url(#lift)">
+    <rect x="710" y="822" width="300" height="84" rx="12" class="box-outline"/>
+  </g>
+  <text x="860" y="850" text-anchor="middle" class="node-title">Reached coach (primary)</text>
+  <text x="860" y="885" text-anchor="middle" class="node-n">n ≈ 5,766</text>
+
+  <!-- Attrition annotation -->
+  <text x="560" y="862" text-anchor="middle" class="footnote" fill="#B8425C">~15% mid-flow attrition</text>
+  <text x="560" y="881" text-anchor="middle" class="footnote" fill="#B8425C">handled via Lee bounds + IPW</text>
+
+  <line x1="260" y1="906" x2="260" y2="945" class="line-thick" marker-end="url(#arrow)"/>
+  <line x1="860" y1="906" x2="860" y2="945" class="line-thick" marker-end="url(#arrow)"/>
+
+  <!-- ===== STAGE 6: Analyzed ===== -->
+  <g filter="url(#lift)">
+    <rect x="110" y="945" width="300" height="96" rx="12" class="box-final-t"/>
+  </g>
+  <text x="260" y="975" text-anchor="middle" class="arm-tag" font-size="15">ANALYZED — T</text>
+  <text x="260" y="1004" text-anchor="middle" class="node-n-light">n ≈ 5,766</text>
+  <text x="260" y="1026" text-anchor="middle" class="node-sub-light">ITT on P1 (intention)</text>
+
+  <g filter="url(#lift)">
+    <rect x="710" y="945" width="300" height="96" rx="12" class="box-final-c"/>
+  </g>
+  <text x="860" y="975" text-anchor="middle" class="arm-tag" font-size="15">ANALYZED — C</text>
+  <text x="860" y="1004" text-anchor="middle" class="node-n-light">n ≈ 5,766</text>
+  <text x="860" y="1026" text-anchor="middle" class="node-sub-light">ITT on P1 (intention)</text>
+
+  <!-- RD sample box (center, parallel to T/C) -->
+  <g filter="url(#lift)">
+    <rect x="440" y="945" width="240" height="96" rx="12" class="box-ne"/>
+  </g>
+  <text x="560" y="975" text-anchor="middle" class="node-title">RD bandwidth</text>
+  <text x="560" y="1004" text-anchor="middle" class="node-n">n_eff ≈ 11,200</text>
+  <text x="560" y="1026" text-anchor="middle" class="node-sub">|p − 80| ≤ ĥ_MSE</text>
+
+  <!-- ===== Estimand bracket (T+C → RCT) ===== -->
+  <path d="M 260 1058 L 260 1086 L 860 1086 L 860 1058" class="line-thick"/>
+  <line x1="560" y1="1086" x2="560" y2="1115" class="line-thick" marker-end="url(#arrow)"/>
+
+  <g filter="url(#lift)">
+    <rect x="180" y="1115" width="760" height="96" rx="12" fill="#050933"/>
+  </g>
+  <text x="560" y="1145" text-anchor="middle" class="arm-tag" font-size="15">RCT ESTIMAND</text>
+  <text x="560" y="1175" text-anchor="middle" class="equation" fill="#FFD166" font-size="15">β_RCT = E[Y(T) − Y(C) | p ≥ 80]</text>
+  <text x="560" y="1198" text-anchor="middle" class="node-sub-light">identity-affirmation effect · MDE 2.9 pp at this n</text>
+
+  <!-- RD estimand (beneath, smaller) -->
+  <text x="560" y="1245" text-anchor="middle" class="estimand-label">+ Sharp RD at p = 80 (uses bandwidth sample above)</text>
+  <text x="560" y="1267" text-anchor="middle" class="equation">τ_RD = lim_{p↓80} E[Y|p] − lim_{p↑80} E[Y|p]</text>
+  <text x="560" y="1286" text-anchor="middle" class="node-sub">eligible-arm bundle effect · MDE 2.5–3.5 pp at this n_eff</text>
+
+  <!-- ===== Footer: Mechanism decomposition ===== -->
+  <rect x="0" y="1310" width="1120" height="70" fill="#050933"/>
+  <line x1="0" y1="1310" x2="1120" y2="1310" stroke="#FF4D54" stroke-width="3"/>
+
+  <text x="40" y="1338" class="arm-tag" font-size="15">Joint identification</text>
+  <text x="40" y="1362" class="node-sub-light" font-size="13">RCT identifies the identity channel; RD identifies the bundle at cutoff.</text>
+  <text x="640" y="1338" class="equation" fill="#FFD166" font-size="14">τ̂_friction = 2·τ̂_RD − β̂_RCT|_{p=80}</text>
+  <text x="640" y="1362" class="node-sub-light" font-size="13">→ back-out the friction-reduction channel</text>
+
+</svg>
