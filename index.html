@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pruebas Nacionales — Recorrido del Estudiante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #557AFF;
+    --primary-light: #7B96FF;
+    --primary-dark: #3D5FE6;
+    --primary-hover: #4A6FFF;
+    --dark: #1F2B56;
+    --darker: #080E4C;
+    --darkest: #050933;
+    --accent: #FF4D54;
+    --accent-strong: #ED232A;
+    --accent-dark: #D41F26;
+    --bg: #F7F7FC;
+    --surface: #FCFCFC;
+    --line: #D9DBE9;
+    --label: #6E7191;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E4E6EF;
+    color: var(--darkest);
+    height: 100%;
+    overflow: hidden;
+  }
+  h1, h2, h3, h4 { font-family: 'DM Sans', sans-serif; color: var(--darkest); }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+  h4 { font-size: 16px; font-weight: 600; }
+  p { line-height: 1.55; }
+  a { color: var(--primary); }
+
+  /* Phone frame on desktop, fullscreen on mobile */
+  .stage-host {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .device {
+    width: 100%;
+    max-width: 420px;
+    height: min(900px, 100vh - 48px);
+    background: var(--bg);
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(5,9,51,0.25), inset 0 0 0 8px #1A1A1F;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  @media (max-width: 480px) {
+    .stage-host { padding: 0; }
+    .device { max-width: 100%; height: 100vh; border-radius: 0; box-shadow: none; padding: 0; }
+  }
+
+  .screen {
+    flex: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    position: relative;
+  }
+  @media (max-width: 480px) { .screen { border-radius: 0; } }
+
+  /* Header */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+  }
+  .topbar.dark { background: var(--darkest); border-bottom-color: var(--darker); }
+  .topbar.dark .wordmark small { color: rgba(255,255,255,0.6); }
+  .topbar.dark .wordmark strong { color: white; }
+  .wordmark { display: flex; flex-direction: column; line-height: 1; flex: 1; }
+  .wordmark small { font-size: 10px; color: var(--label); letter-spacing: 0.1em; font-weight: 500; }
+  .wordmark strong { font-family: 'DM Sans'; font-size: 14px; color: var(--darkest); font-weight: 700; margin-top: 2px; }
+  .step-count { font-size: 11px; color: var(--label); font-family: 'DM Sans'; font-weight: 500; }
+  .topbar.dark .step-count { color: rgba(255,255,255,0.6); }
+
+  .progress {
+    height: 3px;
+    background: var(--line);
+    position: relative;
+    z-index: 1;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .progress.dark { background: rgba(255,255,255,0.15); }
+
+  /* Body */
+  .body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .body.dark { background: var(--darkest); color: white; }
+  .body.dark h1, .body.dark h2, .body.dark h3 { color: white; }
+  .body.dark .label-text { color: rgba(255,255,255,0.7); }
+  .body.periwinkle { background: var(--primary-light); color: var(--darkest); }
+  .body.red { background: var(--accent); color: white; }
+  .body.red h1, .body.red h2, .body.red h3 { color: white; }
+
+  .label-text { font-size: 13px; color: var(--label); margin-bottom: 8px; }
+  .lede { font-size: 16px; color: var(--dark); margin-top: 10px; }
+  .body.dark .lede, .body.periwinkle .lede { color: inherit; }
+  .stage-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: white;
+    margin-bottom: 16px;
+    align-self: flex-start;
+  }
+  .body.red .stage-tag { background: white; color: var(--accent); }
+
+  .hero-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px 0;
+  }
+  .hero-center .ornament { margin-bottom: 28px; }
+  .hero-center h1 { margin-bottom: 12px; }
+  .hero-center p { max-width: 320px; }
+
+  /* Buttons */
+  .footer-btns {
+    padding: 14px 24px 18px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 10px;
+  }
+  .footer-btns.dark { background: var(--darkest); border-top-color: var(--darker); }
+  .btn {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-primary { background: var(--accent); color: white; flex: 1; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+  .btn-primary:disabled { background: var(--line); color: var(--label); cursor: not-allowed; }
+  .btn-secondary { background: var(--primary); color: white; flex: 1; }
+  .btn-secondary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-ghost { background: transparent; color: var(--dark); border: 1px solid var(--line); padding: 13px 16px; }
+  .btn-ghost:hover { background: var(--bg); }
+  .body.dark + .footer-btns .btn-ghost { color: white; border-color: rgba(255,255,255,0.3); }
+  .body.dark + .footer-btns { background: var(--darkest); border-color: var(--darker); }
+  .body.dark + .footer-btns .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  /* Radio cards */
+  .radio-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--darkest);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .radio-item:hover { border-color: var(--primary-light); }
+  .radio-item.selected { border-color: var(--accent); background: rgba(255,77,84,0.05); }
+  .radio-item .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .radio-item.selected .dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: inset 0 0 0 3px white;
+  }
+
+  .question-block { margin: 16px 0 4px 0; }
+  .question-block + .question-block { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .question-block .q-prompt { font-size: 14px; font-weight: 500; color: var(--darkest); margin-bottom: 12px; line-height: 1.4; }
+
+  /* Reveal bars */
+  .reveal-block { margin: 16px 0; }
+  .reveal-block:first-of-type { margin-top: 8px; }
+  .reveal-block .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .reveal-block .ctx { font-weight: 600; font-size: 14px; color: var(--darkest); }
+  .reveal-block .pct { font-family: 'DM Sans'; font-weight: 700; font-size: 18px; color: var(--accent); }
+  .reveal-bar-bg {
+    height: 22px;
+    background: var(--line);
+    border-radius: 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .reveal-bar-actual {
+    position: absolute;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 11px;
+    z-index: 2;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-bar-guess {
+    position: absolute;
+    height: 100%;
+    background: var(--primary-light);
+    border-radius: 11px;
+    opacity: 0.4;
+    z-index: 1;
+  }
+  .reveal-block .delta { font-size: 12px; color: var(--label); margin-top: 6px; }
+  .reveal-legend {
+    font-size: 12px;
+    color: var(--label);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .reveal-legend .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .score-pill {
+    display: inline-block;
+    background: var(--darkest);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-family: 'DM Sans';
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  /* Chat */
+  .chat-msgs { display: flex; flex-direction: column; gap: 10px; flex: 1; padding-bottom: 16px; }
+  .chat-msg {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .chat-msg.bot { background: var(--surface); color: var(--darkest); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(5,9,51,0.06); border: 1px solid var(--line); }
+  .chat-msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-input {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .chat-input input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .chat-input input:focus { outline: none; border-color: var(--primary); }
+  .chat-send {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* Apply steps */
+  .step-list { counter-reset: stepc; padding: 12px 0; }
+  .step { display: flex; gap: 16px; padding: 12px 0; }
+  .step::before {
+    content: counter(stepc);
+    counter-increment: stepc;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: white;
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans';
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .body.red .step h4 { color: white; }
+  .body.red .step p { color: rgba(255,255,255,0.85); font-size: 14px; }
+
+  /* Dev toggle */
+  .dev-panel {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    font-size: 12px;
+    color: var(--darkest);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dev-panel label { font-weight: 600; }
+  .dev-panel select {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .dev-panel .reset {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  @media (max-width: 480px) { .dev-panel { bottom: 8px; right: 8px; padding: 6px 10px; font-size: 11px; } }
+
+  /* Stages — only one visible at a time */
+  .stage { display: none; flex: 1; flex-direction: column; min-height: 0; }
+  .stage.active { display: flex; }
+
+  .ornament { display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="stage-host">
+  <div class="device">
+    <div class="screen">
+      <!-- Header -->
+      <div class="topbar" id="topbar">
+        <svg class="ornament" id="logoMark" viewBox="-50 -50 100 100" width="32" height="32"></svg>
+        <div class="wordmark">
+          <small>PRUEBAS NACIONALES</small>
+          <strong>República Dominicana</strong>
+        </div>
+        <div class="step-count" id="stepCount">1 / 13</div>
+      </div>
+      <div class="progress" id="progressTrack">
+        <div class="progress-fill" id="progressFill" style="width: 8%"></div>
+      </div>
+
+      <!-- Stages -->
+      <main id="stages" style="flex:1; display:flex; flex-direction: column; min-height: 0;">
+
+        <!-- 1. WELCOME -->
+        <section class="stage active" id="s-welcome" data-tone="dark">
+          <div class="body dark">
+            <div class="hero-center">
+              <svg class="ornament" id="heroMark1" viewBox="-50 -50 100 100" width="100" height="100"></svg>
+              <h1 id="welcomeTitle">¡Felicidades, María!</h1>
+              <p style="margin-top: 16px; opacity: 0.9;">Tomaste las Pruebas Nacionales.</p>
+              <p style="margin-top: 8px; opacity: 0.75; font-size: 14px;">Hoy vamos a recorrer juntos tus resultados y a pensar qué viene después. Tomará unos 10 minutos.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1b. IDENTITY CONFIRM -->
+        <section class="stage" id="s-identity-confirm">
+          <div class="body">
+            <span class="stage-tag">Etapa 1 — Confirmación</span>
+            <h2>Confirmemos que eres tú</h2>
+            <p style="margin-top:12px; font-size:14px; color:var(--label);">Antes de comenzar, necesitamos confirmar que este enlace es tuyo.</p>
+            <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px;">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div><div style="font-size:11px; color:var(--label); margin-bottom:2px;">Nombre</div><div style="font-size:14px; font-weight:600; color:var(--darkest);" id="idName">María González</div></div>
+                <div><div style="font-size:11px; color:var(--label); margin-bottom:2px;">Escuela</div><div style="font-size:14px; font-weight:600; color:var(--darkest);" id="idSchool">Liceo Pedro Mir</div></div>
+                <div><div style="font-size:11px; color:var(--label); margin-bottom:2px;">Región</div><div style="font-size:14px; font-weight:600; color:var(--darkest);" id="idRegion">Distrito Nacional</div></div>
+              </div>
+            </div>
+            <div class="question-block">
+              <div class="q-prompt" style="font-size:15px; margin-top:14px;">¿Es esto correcto?</div>
+              <div class="radio-list" data-question="q_identity">
+                <div class="radio-item" data-value="yes"><div class="dot"></div>Sí, soy yo</div>
+                <div class="radio-item" data-value="no"><div class="dot"></div>No, estos datos no son míos</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1c. IDENTITY WRONG (exit) -->
+        <section class="stage" id="s-identity-wrong">
+          <div class="body">
+            <h2>Algo no cuadra</h2>
+            <p style="margin-top:16px; font-size:15px;">Los datos no coinciden con tu información. Esto puede pasar si recibiste un enlace que no era para ti.</p>
+            <p style="margin-top:12px; font-size:14px;">Por favor, <strong>contacta a tu coordinador del programa</strong> o al equipo de Pruebas Nacionales para verificar tu enlace.</p>
+            <p style="margin-top:16px; font-size:14px; color:var(--label);">Gracias por tu tiempo.</p>
+          </div>
+        </section>
+
+        <!-- 2. CONSENT -->
+        <section class="stage" id="s-consent">
+          <div class="body">
+            <span class="stage-tag">Etapa 1 — Consentimiento</span>
+            <h2>Antes de empezar</h2>
+            <p style="margin-top: 12px; font-size: 14px;">Necesitamos tu autorización para mostrarte tus resultados de las Pruebas Nacionales y guardar tus respuestas en este recorrido.</p>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--label);">Tus datos serán tratados de manera confidencial y se usarán únicamente para fines educativos y de orientación.</p>
+            <p style="margin-top: 16px; font-size: 13px; color: var(--label);">Al continuar, autorizas el uso de tu información según lo descrito.</p>
+          </div>
+        </section>
+
+        <!-- 2b. INTRO VIDEO -->
+        <section class="stage" id="s-intro-video">
+          <div class="body" style="padding: 18px; background: var(--darkest); color: white; flex: 1;">
+            <p style="font-size:10px; letter-spacing:0.1em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;">VIDEO INTRODUCTORIO</p>
+            <h2 style="color:white; margin-bottom:8px;">Bienvenido a <span style="color:var(--accent);">Pruebas Nacionales</span></h2>
+            <p style="font-size:13px; opacity:0.8; margin-bottom:16px;">Mira este corto video para entender qué viene a continuación.</p>
+            <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; background:#000; margin-bottom:14px;">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:11px; opacity:0.6; text-align:center;">⏱️ Tómate un minuto para mirar — el botón de continuar se habilita en 15 segundos.</p>
+          </div>
+        </section>
+
+        <!-- 3. PREDICT-INTRO -->
+        <section class="stage" id="s-predict-intro">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Predicción</span>
+            <h2>Antes de mostrarte tus resultados…</h2>
+            <p class="lede">queremos saber qué piensas tú.</p>
+            <p style="margin-top: 16px; font-size: 14px;">En las próximas pantallas te preguntaremos cómo crees que te fue <strong>comparado con otros estudiantes</strong> — los de tu escuela en los últimos 5 años, los de tu región y los de todo el país.</p>
+            <p style="margin-top: 12px; font-size: 14px; color: var(--label);">No hay respuestas buenas o malas.</p>
+          </div>
+        </section>
+
+        <!-- 4a. PREDICT MATH — SCHOOL -->
+        <section class="stage" id="s-predict-math-school">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Matemáticas</span>
+            <h2>Matemáticas — tu escuela</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Comparado con estudiantes de <strong id="pmsSchool">tu escuela</strong> en los últimos 5 años…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_math_school">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1% (los mejores)</div>
+                <div class="radio-item" data-value="95"><div class="dot"></div>En el top 5%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="80"><div class="dot"></div>En el top 20%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50% (la mitad)</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4b. PREDICT MATH — REGION -->
+        <section class="stage" id="s-predict-math-region">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Matemáticas</span>
+            <h2>Matemáticas — tu región</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Comparado con estudiantes de <strong id="pmrRegion">tu región</strong>…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_math_region">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50%</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4c. PREDICT MATH — COUNTRY -->
+        <section class="stage" id="s-predict-math-country">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Matemáticas</span>
+            <h2>Matemáticas — todo el país</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Y comparado con todos los estudiantes de la República Dominicana…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_math_country">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50%</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5a. PREDICT LANG — SCHOOL -->
+        <section class="stage" id="s-predict-lang-school">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Lengua Española</span>
+            <h2>Lengua Española — tu escuela</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Comparado con estudiantes de <strong id="plsSchool">tu escuela</strong> en los últimos 5 años…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_lang_school">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50%</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5b. PREDICT LANG — REGION -->
+        <section class="stage" id="s-predict-lang-region">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Lengua Española</span>
+            <h2>Lengua Española — tu región</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Comparado con estudiantes de <strong id="plrRegion">tu región</strong>…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_lang_region">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50%</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5c. PREDICT LANG — COUNTRY -->
+        <section class="stage" id="s-predict-lang-country">
+          <div class="body">
+            <span class="stage-tag">Etapa 2 — Lengua Española</span>
+            <h2>Lengua Española — todo el país</h2>
+            <p style="margin-top:10px; font-size:14px; color:var(--label);">Y comparado con todos los estudiantes del país…</p>
+            <div class="question-block">
+              <div class="q-prompt" style="margin-top:14px;">¿En qué grupo crees que quedaste?</div>
+              <div class="radio-list" data-question="q_pred_lang_country">
+                <div class="radio-item" data-value="99"><div class="dot"></div>En el top 1%</div>
+                <div class="radio-item" data-value="90"><div class="dot"></div>En el top 10%</div>
+                <div class="radio-item" data-value="50"><div class="dot"></div>En el top 50%</div>
+                <div class="radio-item" data-value="20"><div class="dot"></div>En el top 80%</div>
+                <div class="radio-item" data-value="10"><div class="dot"></div>En el top 90%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ASPIRATIONS -->
+        <section class="stage" id="s-aspirations">
+          <div class="body">
+            <span class="stage-tag">Etapa 3 — Aspiraciones</span>
+            <h2>¿Y después?</h2>
+            <p style="margin-top: 12px; color: var(--label); font-size: 14px;">Una pregunta más antes de los resultados.</p>
+            <div class="question-block">
+              <div class="q-prompt" style="font-size:16px; margin-top:8px;">¿Sabes qué quieres estudiar?</div>
+              <div class="radio-list" data-question="q_studyKnown">
+                <div class="radio-item" data-value="yes"><div class="dot"></div>Sí, tengo claro qué quiero estudiar</div>
+                <div class="radio-item" data-value="maybe"><div class="dot"></div>Tengo una idea pero no estoy seguro</div>
+                <div class="radio-item" data-value="not_sure"><div class="dot"></div>No sé todavía</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6b. INTERESTS BOT -->
+        <section class="stage" id="s-interests-bot">
+          <div class="body">
+            <h3 style="margin-bottom:6px;">Pensemos en tus intereses</h3>
+            <p class="label-text" style="margin-bottom:14px;">Antes de los resultados — queremos conocerte un poco más.</p>
+            <div class="chat-msgs" id="interestsChatMsgs">
+              <div class="chat-msg bot" id="interestsGreeting"></div>
+              <div class="chat-msg user">Me gusta la biología y siempre he pensado en estudiar algo relacionado con la salud — quizás medicina o enfermería.</div>
+              <div class="chat-msg bot">Genial. ¿Y tienes alguna estrategia pensada para después del bachillerato? Por ejemplo, ¿ya estás buscando universidades, becas, o pensando en trabajar primero?</div>
+              <div class="chat-msg user">No sé bien. He pensado en aplicar a la UASD pero no estoy seguro si voy a calificar para una beca.</div>
+              <div class="chat-msg bot">Entendido. Esto me da una buena base. En las próximas pantallas vamos a ver tus resultados y eso nos va a ayudar a pensar concretamente.</div>
+            </div>
+            <div class="chat-input">
+              <input type="text" placeholder="Escribe tu mensaje…">
+              <button class="chat-send">→</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. REVEAL INTRO -->
+        <section class="stage" id="s-reveal-intro" data-tone="dark">
+          <div class="body dark">
+            <div class="hero-center">
+              <svg class="ornament" id="heroMark2" viewBox="-50 -50 100 100" width="80" height="80"></svg>
+              <h1 style="margin-top: 24px;">Y ahora…</h1>
+              <p style="font-family:'DM Sans'; font-size: 28px; font-weight: 700; color: var(--accent); margin-top: 6px; letter-spacing: -0.01em;">tus resultados</p>
+              <p style="margin-top: 24px; opacity: 0.8; font-size: 14px;">Veamos qué tan cerca estuvo tu intuición.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. REVEAL MATH -->
+        <section class="stage" id="s-reveal-math">
+          <div class="body">
+            <span class="stage-tag">Etapa 4 — Matemáticas</span>
+            <h2>Tu desempeño</h2>
+            <span class="score-pill" id="mathScorePill">Puntaje: 78</span>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En tu escuela</span><span class="pct" id="mathSchoolPct">Top 8%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="mathSchoolActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="mathSchoolGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="mathSchoolDelta">Tu predicción: top —</div>
+            </div>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En tu región</span><span class="pct" id="mathRegionPct">Top 19%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="mathRegionActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="mathRegionGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="mathRegionDelta">Tu predicción: top —</div>
+            </div>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En el país</span><span class="pct" id="mathCountryPct">Top 24%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="mathCountryActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="mathCountryGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="mathCountryDelta">Tu predicción: top —</div>
+            </div>
+
+            <div class="reveal-legend">
+              <span><span class="swatch" style="background:var(--primary);"></span>Resultado real</span>
+              <span><span class="swatch" style="background:var(--primary-light); opacity:0.6;"></span>Tu predicción</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. REVEAL LANG -->
+        <section class="stage" id="s-reveal-lang">
+          <div class="body">
+            <span class="stage-tag">Etapa 4 — Lengua Española</span>
+            <h2>Tu desempeño</h2>
+            <span class="score-pill" id="langScorePill">Puntaje: 84</span>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En tu escuela</span><span class="pct" id="langSchoolPct">Top 12%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="langSchoolActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="langSchoolGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="langSchoolDelta">Tu predicción: top —</div>
+            </div>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En tu región</span><span class="pct" id="langRegionPct">Top 21%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="langRegionActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="langRegionGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="langRegionDelta">Tu predicción: top —</div>
+            </div>
+
+            <div class="reveal-block">
+              <div class="label-row"><span class="ctx">En el país</span><span class="pct" id="langCountryPct">Top 27%</span></div>
+              <div class="reveal-bar-bg">
+                <div class="reveal-bar-actual" id="langCountryActual" style="width:0"></div>
+                <div class="reveal-bar-guess" id="langCountryGuess" style="width:0"></div>
+              </div>
+              <div class="delta" id="langCountryDelta">Tu predicción: top —</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. TIENES TALENTO (talent + treatment arm) -->
+        <section class="stage" id="s-tienes-talento">
+          <div class="body red">
+            <p style="font-size:10px; letter-spacing:0.12em; font-weight:700; text-transform:uppercase; margin-bottom:8px; opacity:0.9;">INTERVENCIÓN · TIENES TALENTO</p>
+            <h2 style="color:white; margin-bottom:14px;">¡Tienes Talento, <span id="talentName">María</span>!</h2>
+            <p style="font-size:17px; line-height:1.45; margin-bottom:14px;">Estás entre los <strong>mejores estudiantes</strong> del país.</p>
+            <p style="font-size:14px; line-height:1.5; margin-bottom:14px;">Tus resultados te ubican en el <strong>top <span id="talentTopPct">8</span>%</strong> de tu grupo de referencia. Esto <strong>no es algo común</strong> — has demostrado que puedes manejar contenido académico exigente, y los datos lo confirman.</p>
+            <div style="background:rgba(255,255,255,0.15); border-radius:10px; padding:14px; margin-bottom:14px;">
+              <p style="font-size:13px; font-weight:600; margin-bottom:8px;">Tu talento abre oportunidades:</p>
+              <ul style="font-size:13px; line-height:1.6; padding-left:18px;">
+                <li>Becas competitivas — UASD, ISFODOSU, ITLA, INTEC</li>
+                <li>Programas internacionales — becas MESCyT al exterior</li>
+                <li>Programas privados con financiamiento parcial o completo</li>
+                <li>Carreras selectivas que valoran tu nivel académico</li>
+              </ul>
+            </div>
+            <p style="font-size:14px; line-height:1.5; margin-bottom:0;">En <span id="talentRegion">Distrito Nacional</span>, estudiantes con tu desempeño construyen carreras en ingeniería, medicina, educación — y más.</p>
+            <p style="font-size:16px; font-weight:700; margin-top:18px;">El talento abre puertas. Vamos a abrirlas.</p>
+          </div>
+        </section>
+
+        <!-- 10b. TIER VIDEOS (treatment only — picked by maxPercentile) -->
+        <section class="stage" id="s-video-top-1">
+          <div class="body" style="padding: 18px; background: var(--darkest); color: white; flex: 1;">
+            <p style="font-size:10px; letter-spacing:0.1em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;">VIDEO PERSONALIZADO · TIER 1</p>
+            <h2 style="color:white; margin-bottom:8px;">Estás en el <span style="color:var(--accent);">Top 1%</span></h2>
+            <p style="font-size:13px; opacity:0.9; margin-bottom:16px;" id="vt1Desc"></p>
+            <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; background:#000; margin-bottom:14px;">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:11px; opacity:0.6; text-align:center;">⏱️ Tómate un momento para escuchar este mensaje.</p>
+          </div>
+        </section>
+
+        <section class="stage" id="s-video-top-5">
+          <div class="body" style="padding: 18px; background: var(--darkest); color: white; flex: 1;">
+            <p style="font-size:10px; letter-spacing:0.1em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;">VIDEO PERSONALIZADO · TIER 5</p>
+            <h2 style="color:white; margin-bottom:8px;">Estás en el <span style="color:var(--accent);">Top 5%</span></h2>
+            <p style="font-size:13px; opacity:0.9; margin-bottom:16px;" id="vt5Desc"></p>
+            <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; background:#000; margin-bottom:14px;">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:11px; opacity:0.6; text-align:center;">⏱️ Tómate un momento para escuchar este mensaje.</p>
+          </div>
+        </section>
+
+        <section class="stage" id="s-video-top-10">
+          <div class="body" style="padding: 18px; background: var(--darkest); color: white; flex: 1;">
+            <p style="font-size:10px; letter-spacing:0.1em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;">VIDEO PERSONALIZADO · TIER 10</p>
+            <h2 style="color:white; margin-bottom:8px;">Estás en el <span style="color:var(--accent);">Top 10%</span></h2>
+            <p style="font-size:13px; opacity:0.9; margin-bottom:16px;" id="vt10Desc"></p>
+            <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; background:#000; margin-bottom:14px;">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:11px; opacity:0.6; text-align:center;">⏱️ Tómate un momento para escuchar este mensaje.</p>
+          </div>
+        </section>
+
+        <section class="stage" id="s-video-top-20">
+          <div class="body" style="padding: 18px; background: var(--darkest); color: white; flex: 1;">
+            <p style="font-size:10px; letter-spacing:0.1em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;">VIDEO PERSONALIZADO · TIER 20</p>
+            <h2 style="color:white; margin-bottom:8px;">Estás en el <span style="color:var(--accent);">Top 20%</span></h2>
+            <p style="font-size:13px; opacity:0.9; margin-bottom:16px;" id="vt20Desc"></p>
+            <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; background:#000; margin-bottom:14px;">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:11px; opacity:0.6; text-align:center;">⏱️ Tómate un momento para escuchar este mensaje.</p>
+          </div>
+        </section>
+
+        <!-- 11. ELIGIBLE CONTROL (talent + control arm) -->
+        <section class="stage" id="s-eligible-control">
+          <div class="body">
+            <span class="stage-tag">Etapa 5 — Mensaje</span>
+            <h2>Tus oportunidades, <span id="eligControlName">Carlos</span></h2>
+            <p style="margin-top: 16px; font-size: 15px;">Has terminado las Pruebas Nacionales con buenos resultados.</p>
+            <p style="margin-top: 12px; font-size: 14px;">Hay programas, becas e instituciones donde puedes aplicar. Vale la pena explorar lo que está disponible.</p>
+            <p style="margin-top: 12px; font-size: 14px;">En la próxima pantalla te contamos cómo aplicar a una beca.</p>
+          </div>
+        </section>
+
+        <!-- 11b. NOT ELIGIBLE (no percentile >= 80) -->
+        <section class="stage" id="s-not-eligible">
+          <div class="body">
+            <span class="stage-tag">Etapa 5 — Mensaje</span>
+            <h2>Cada puntaje es un punto de partida</h2>
+            <p style="margin-top: 16px; font-size: 15px;"><span id="notEligName">Ana</span>, tu resultado en las Pruebas Nacionales es <strong>un dato</strong>, no un destino.</p>
+            <p style="margin-top: 12px; font-size: 14px;">Hay muchos caminos posibles después del bachillerato — universidades, tecnológicos, programas técnicos, formación corta — y cada uno tiene sus propias puertas de entrada.</p>
+            <p style="margin-top: 12px; font-size: 14px;">Vamos a pensar juntos cuál tiene más sentido para ti.</p>
+          </div>
+        </section>
+
+        <!-- 12. APPLY (treatment only) -->
+        <section class="stage" id="s-apply" data-treatment="true">
+          <div class="body red">
+            <span class="stage-tag">Etapa 6 — Aplicar</span>
+            <h2 style="margin-top:8px;">Cómo aplicar a una beca</h2>
+            <div class="step-list">
+              <div class="step">
+                <div>
+                  <h4>Identifica las instituciones</h4>
+                  <p>Universidades, tecnológicos, técnicos — haz una lista corta de las que te interesan.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div>
+                  <h4>Visita el portal de MESCyT</h4>
+                  <p>Revisa las convocatorias abiertas en <a href="#" style="color:white; text-decoration:underline;">mescyt.gob.do/becas</a></p>
+                </div>
+              </div>
+              <div class="step">
+                <div>
+                  <h4>Prepara tus documentos</h4>
+                  <p>Cédula, resultados de Pruebas Nacionales, certificados.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div>
+                  <h4>Aplica antes de la fecha límite</h4>
+                  <p>Las convocatorias suelen abrirse en mayo–julio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12b. APPLY STEPS (step.guide — treatment only) -->
+        <section class="stage" id="s-apply-steps" data-treatment="true">
+          <div class="body">
+            <p style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:var(--accent); text-transform:uppercase; margin-bottom:6px;">GUÍA PASO A PASO</p>
+            <h2 style="margin-bottom:8px;">Aplica a una beca</h2>
+            <p style="font-size:14px; color:var(--label); margin-bottom:6px;">Cuatro pasos concretos. Puedes hacerlos esta semana.</p>
+            <p style="font-size:14px; margin-bottom:18px;">Las convocatorias suelen abrirse en <strong>mayo–julio</strong>. Empieza ahora.</p>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div style="flex-shrink:0; width:28px; height:28px; background:var(--accent); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Sans'; font-weight:700; font-size:13px;">1</div>
+                  <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">Identifica las instituciones</h4>
+                    <p style="font-size:13px; color:var(--darkest); line-height:1.5; margin-bottom:6px;">Haz una lista corta de 3-5 universidades, tecnológicos o centros técnicos.</p>
+                    <ul style="font-size:12px; color:var(--label); padding-left:16px; line-height:1.6;">
+                      <li>Universidades públicas: UASD, ISFODOSU</li>
+                      <li>Tecnológicos: ITLA, INTEC, ITSC</li>
+                      <li>Centros técnicos: INFOTEP</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div style="flex-shrink:0; width:28px; height:28px; background:var(--accent); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Sans'; font-weight:700; font-size:13px;">2</div>
+                  <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">Visita el portal de MESCyT</h4>
+                    <p style="font-size:13px; color:var(--darkest); line-height:1.5; margin-bottom:6px;">El Ministerio publica todas las convocatorias abiertas.</p>
+                    <a href="https://mescyt.gob.do/becas/" target="_blank" style="display:inline-block; background:var(--primary); color:white; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:600;">Portal de Becas →</a>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div style="flex-shrink:0; width:28px; height:28px; background:var(--accent); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Sans'; font-weight:700; font-size:13px;">3</div>
+                  <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">Prepara tus documentos</h4>
+                    <ul style="font-size:12px; color:var(--label); padding-left:16px; line-height:1.6; margin-top:4px;">
+                      <li>Cédula de identidad</li>
+                      <li>Resultados de Pruebas Nacionales</li>
+                      <li>Certificación de notas</li>
+                      <li>Carta de motivación</li>
+                    </ul>
+                    <div style="background:rgba(255,77,84,0.08); border-left:3px solid var(--accent); padding:8px 10px; border-radius:4px; margin-top:8px; font-size:12px; color:var(--accent-dark);">⚠️ Algunos documentos pueden tardar semanas — empieza ya.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div style="flex-shrink:0; width:28px; height:28px; background:var(--accent); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Sans'; font-weight:700; font-size:13px;">4</div>
+                  <div>
+                    <h4 style="font-size:14px; margin-bottom:4px;">Aplica antes de la fecha límite</h4>
+                    <p style="font-size:13px; color:var(--darkest); line-height:1.5;">Llena el formulario con calma. Revisa todo dos veces antes de enviar.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--primary-light); color:var(--darkest); padding:14px 16px; border-radius:12px; margin-top:18px;">
+              <div style="font-size:13px; font-weight:600; margin-bottom:4px;">💡 Un consejo final</div>
+              <p style="font-size:13px;">Aplicar a una beca no garantiza recibirla — pero <strong>no aplicar garantiza no recibirla</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. COACH -->
+        <section class="stage" id="s-coach">
+          <div class="body">
+            <h3 style="margin-bottom:6px;">Tu asistente educativo</h3>
+            <p class="label-text" style="margin-bottom:14px;">En línea — sabe tus resultados</p>
+            <div class="chat-msgs" id="chatMsgs">
+              <div class="chat-msg bot" id="chatGreeting"></div>
+              <div class="chat-msg bot" style="margin-top:-4px;">Cuéntame, ¿qué te gustaría estudiar o qué área te llama la atención?</div>
+              <div class="chat-msg user">Me interesa medicina pero no sé si tengo el puntaje suficiente</div>
+              <div class="chat-msg bot" id="chatResponse"></div>
+            </div>
+            <div class="chat-input">
+              <input type="text" placeholder="Escribe tu mensaje…">
+              <button class="chat-send">→</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. COMPLETION (transition) -->
+        <section class="stage" id="s-completion" data-tone="dark">
+          <div class="body dark">
+            <div class="hero-center">
+              <svg class="ornament" id="heroMark3" viewBox="-50 -50 100 100" width="100" height="100"></svg>
+              <h1 id="completionTitle" style="margin-top:24px;">¡Lo lograste, María!</h1>
+              <p style="margin-top: 16px; opacity: 0.9;">Has completado tu recorrido.</p>
+              <p style="margin-top: 8px; opacity: 0.75; font-size: 14px;">Te dejamos un certificado para que recuerdes este momento.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14b. CERTIFICATE -->
+        <section class="stage" id="s-certificate">
+          <div class="body" style="padding: 20px;">
+            <div style="background: white; border: 1px solid var(--line); border-radius: 16px; padding: 32px 24px; position: relative; box-shadow: 0 4px 24px rgba(5,9,51,0.08);">
+              <div style="position:absolute; top:14px; right:14px;">
+                <svg viewBox="-50 -50 100 100" width="34" height="34">
+                  <g>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#7B96FF" opacity="0.5" transform="rotate(45)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#7B96FF" opacity="0.5" transform="rotate(90)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#7B96FF" opacity="0.5" transform="rotate(135)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#7B96FF" opacity="0.5" transform="rotate(180)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#7B96FF" opacity="0.5" transform="rotate(225)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#FF4D54" transform="rotate(0)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#FF4D54" transform="rotate(270)"/>
+                    <rect x="-7" y="-40" width="14" height="80" rx="7" fill="#FF4D54" transform="rotate(315)"/>
+                  </g>
+                </svg>
+              </div>
+
+              <p style="font-size:10px; letter-spacing:0.12em; color:var(--accent); font-weight:700; text-transform:uppercase; text-align:center; margin-bottom:8px;">CERTIFICADO</p>
+              <p style="font-size:11px; color:var(--label); text-align:center; margin-bottom:24px;">Pruebas Nacionales · República Dominicana 2026</p>
+
+              <div style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:20px 0; margin-bottom:18px; text-align:center;">
+                <p style="font-size:11px; color:var(--label); margin-bottom:4px;">Se otorga a</p>
+                <h2 style="font-family:'DM Sans'; font-size:24px; color:var(--darkest); margin-bottom:8px;" id="certName">María González</h2>
+                <p style="font-size:12px; color:var(--label);">por completar</p>
+                <p style="font-size:14px; font-weight:600; color:var(--darkest); margin-top:4px;">Recorrido de Resultados Pruebas Nacionales</p>
+              </div>
+
+              <p style="font-size:13px; color:var(--darkest); line-height:1.5; text-align:center; margin-bottom:20px;">Ha completado el recorrido de resultados de las Pruebas Nacionales y ha reflexionado sobre sus oportunidades educativas.</p>
+
+              <p style="font-size:11px; color:var(--label); text-align:center; margin-bottom:18px;" id="certDate">Fecha de finalización: <strong>—</strong></p>
+
+              <div style="display:flex; gap:8px; justify-content:center;">
+                <button onclick="window.print()" style="background:transparent; border:1.5px solid var(--line); color:var(--darkest); padding:8px 16px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit;">🖨️ Imprimir</button>
+                <button style="background:var(--primary); color:white; border:none; padding:8px 16px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit;">📄 Descargar PDF</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14c. FINAL -->
+        <section class="stage" id="s-final">
+          <div class="body">
+            <h2 id="finalTitle">Gracias, María</h2>
+            <p style="margin-top:16px; font-size:15px;">Has dedicado este tiempo a pensar en tu futuro educativo — eso vale.</p>
+            <p style="margin-top:12px; font-size:14px;"><strong>Guarda este enlace.</strong> Puedes volver cuando quieras a:</p>
+            <ul style="margin-top:8px; padding-left:20px; font-size:14px; line-height:1.7;">
+              <li>Releer tus resultados</li>
+              <li>Conversar con el asistente</li>
+              <li>Descargar tu certificado</li>
+            </ul>
+            <p style="margin-top:20px; font-size:14px; color:var(--label); font-style:italic;">Y recuerda: tu puntaje es un dato, no un destino. El próximo paso es tuyo.</p>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <div class="footer-btns" id="footerBtns">
+        <button class="btn btn-ghost" id="backBtn">← Atrás</button>
+        <button class="btn btn-primary" id="nextBtn">Continuar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dev panel -->
+<div class="dev-panel">
+  <label>Demo:</label>
+  <select id="devTreatment">
+    <option value="talent-treatment">María · T-arm · Top 1% video</option>
+    <option value="talent-treatment-top10">Luis · T-arm · Top 10% video</option>
+    <option value="talent-treatment-top20">Yelitza · T-arm · Top 20% video</option>
+    <option value="talent-control">Carlos · Talent + Control (no video)</option>
+    <option value="not-eligible">Ana · Not Eligible</option>
+  </select>
+  <button class="reset" id="resetBtn">↺ Reiniciar</button>
+</div>
+
+<script>
+// ============= ASTERISK MARK =============
+function buildAsterisk(svg, foregroundColor, backgroundColor, frontIndices) {
+  const ns = 'http://www.w3.org/2000/svg';
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  // 8 arms at 0, 45, 90, ... 315 degrees
+  // First draw the 5 background arms, then the 3 front arms on top
+  const armWidth = 14;
+  const armLength = 80;
+  for (let i = 0; i < 8; i++) {
+    const angle = i * 45;
+    const isFront = frontIndices.includes(i);
+    const rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('x', -armWidth / 2);
+    rect.setAttribute('y', -armLength / 2);
+    rect.setAttribute('width', armWidth);
+    rect.setAttribute('height', armLength);
+    rect.setAttribute('rx', armWidth / 2);
+    rect.setAttribute('fill', isFront ? foregroundColor : backgroundColor);
+    if (!isFront) rect.setAttribute('opacity', '0.5');
+    rect.setAttribute('transform', `rotate(${angle})`);
+    rect.dataset.front = isFront;
+    svg.appendChild(rect);
+  }
+  // Reorder: backgrounds first, then fronts
+  const children = Array.from(svg.children);
+  children.sort((a, b) => (a.dataset.front === 'true' ? 1 : -1));
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  children.forEach(c => svg.appendChild(c));
+}
+
+const FRONT = [0, 1, 7]; // arms pointing up, up-right, up-left = foreground red
+const BG_PERIWINKLE = '#7B96FF';
+const FG_RED = '#FF4D54';
+
+['logoMark', 'heroMark1', 'heroMark2', 'heroMark3'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) buildAsterisk(el, FG_RED, BG_PERIWINKLE, FRONT);
+});
+
+// ============= STATE =============
+// Three demo participants, one per branch of the Tienes Talento RCT.
+const PARTICIPANTS = {
+  'talent-treatment': {
+    first_name: 'María',
+    last_name: 'González',
+    school_name: 'Liceo Pedro Mir',
+    region: 'Distrito Nacional',
+    score_math: 92,
+    score_lang: 88,
+    // Top 1% nationally — triggers the highest-tier video for the demo
+    percentile_school_math_5y: 99,
+    percentile_region_math: 96,
+    percentile_country_math: 93,
+    percentile_school_lang_5y: 91,
+    percentile_region_lang: 85,
+    percentile_country_lang: 81,
+    scholarship_eligible: true,
+    treatment_arm: 'T',
+  },
+  'talent-treatment-top10': {
+    first_name: 'Luis',
+    last_name: 'Martínez',
+    school_name: 'Liceo Hostos',
+    region: 'Santiago',
+    score_math: 79,
+    score_lang: 82,
+    // Max 92 → top 10% tier
+    percentile_school_math_5y: 92,
+    percentile_region_math: 84,
+    percentile_country_math: 78,
+    percentile_school_lang_5y: 88,
+    percentile_region_lang: 80,
+    percentile_country_lang: 75,
+    scholarship_eligible: true,
+    treatment_arm: 'T',
+  },
+  'talent-treatment-top20': {
+    first_name: 'Yelitza',
+    last_name: 'Núñez',
+    school_name: 'Liceo Padre Castellanos',
+    region: 'Puerto Plata',
+    score_math: 72,
+    score_lang: 75,
+    // Max 84 → top 20% tier
+    percentile_school_math_5y: 84,
+    percentile_region_math: 77,
+    percentile_country_math: 70,
+    percentile_school_lang_5y: 81,
+    percentile_region_lang: 72,
+    percentile_country_lang: 65,
+    scholarship_eligible: true,
+    treatment_arm: 'T',
+  },
+  'talent-control': {
+    first_name: 'Carlos',
+    last_name: 'Pérez',
+    school_name: 'Politécnico San Juan',
+    region: 'San Juan',
+    score_math: 85,
+    score_lang: 72,
+    percentile_school_math_5y: 94,
+    percentile_region_math: 87,
+    percentile_country_math: 82,
+    percentile_school_lang_5y: 71,
+    percentile_region_lang: 65,
+    percentile_country_lang: 58,
+    scholarship_eligible: false,
+    treatment_arm: 'C',
+  },
+  'not-eligible': {
+    first_name: 'Ana',
+    last_name: 'Reyes',
+    school_name: 'Liceo La Vega',
+    region: 'La Vega',
+    score_math: 62,
+    score_lang: 65,
+    percentile_school_math_5y: 55,
+    percentile_region_math: 48,
+    percentile_country_math: 42,
+    percentile_school_lang_5y: 58,
+    percentile_region_lang: 51,
+    percentile_country_lang: 45,
+    scholarship_eligible: false,
+    treatment_arm: 'C',
+  },
+};
+
+let demoMode = 'talent-treatment';
+let PARTICIPANT = PARTICIPANTS[demoMode];
+
+const responses = {};
+
+// Stages in order. The s-talent-branch slot is replaced at render time
+// based on the participant's Tienes Talento eligibility + arm. The
+// s-identity-check slot resolves to the wrong-identity screen only if the
+// student picked "no" on identity confirmation (otherwise it falls through).
+const stages = [
+  's-welcome',                 // 0
+  's-identity-confirm',        // 1 — NEW (question.block)
+  's-identity-check',          // 2 — virtual: shows wrong-id screen OR skips
+  's-consent',                 // 3
+  's-intro-video',             // 4
+  's-predict-intro',           // 5
+  's-predict-math-school',     // 6 — split from old s-predict-math
+  's-predict-math-region',     // 7
+  's-predict-math-country',    // 8
+  's-predict-lang-school',     // 9 — split from old s-predict-lang
+  's-predict-lang-region',     // 10
+  's-predict-lang-country',    // 11
+  's-aspirations',             // 12
+  's-interests-bot',           // 13
+  's-reveal-intro',             // 14
+  's-reveal-math',              // 15
+  's-reveal-lang',              // 16
+  's-talent-branch',            // 17 — virtual: 3-way branch
+  's-tier-video',               // 18 — virtual: only treatment arm sees a video
+  's-apply',                    // 19 — skipped if not-eligible
+  's-apply-steps',              // 20 — skipped if not-eligible
+  's-coach',                    // 20
+  's-completion',               // 21
+  's-certificate',              // 22
+  's-final',                    // 23
+];
+
+let idx = 0;
+
+function getMaxPercentile() {
+  return Math.max(
+    PARTICIPANT.percentile_school_math_5y,
+    PARTICIPANT.percentile_region_math,
+    PARTICIPANT.percentile_country_math,
+    PARTICIPANT.percentile_school_lang_5y,
+    PARTICIPANT.percentile_region_lang,
+    PARTICIPANT.percentile_country_lang,
+  );
+}
+
+function getTierVideoId() {
+  const maxP = getMaxPercentile();
+  if (maxP >= 99) return 's-video-top-1';
+  if (maxP >= 95) return 's-video-top-5';
+  if (maxP >= 90) return 's-video-top-10';
+  return 's-video-top-20';
+}
+
+function isTreatmentArm() {
+  return demoMode.startsWith('talent-treatment');
+}
+
+function getCurrentStageId() {
+  const slot = stages[idx];
+  if (slot === 's-talent-branch') {
+    if (isTreatmentArm()) return 's-tienes-talento';
+    if (demoMode === 'talent-control') return 's-eligible-control';
+    return 's-not-eligible';
+  }
+  if (slot === 's-tier-video') {
+    // Only treatment arm sees a tier-specific video; everyone else hops past.
+    return isTreatmentArm() ? getTierVideoId() : null;
+  }
+  if (slot === 's-identity-check') {
+    // Only show this screen if the user picked "no". Otherwise it's a no-op slot.
+    return responses.q_identity === 'no' ? 's-identity-wrong' : null;
+  }
+  return slot;
+}
+
+function isStageRequiringAnswers(id) {
+  return ['s-identity-confirm', 's-aspirations'].includes(id) || id?.startsWith('s-predict-');
+}
+
+function isStageAnswered(id) {
+  if (id === 's-identity-confirm') return responses.q_identity != null;
+  if (id === 's-predict-math-school') return responses.q_pred_math_school != null;
+  if (id === 's-predict-math-region') return responses.q_pred_math_region != null;
+  if (id === 's-predict-math-country') return responses.q_pred_math_country != null;
+  if (id === 's-predict-lang-school') return responses.q_pred_lang_school != null;
+  if (id === 's-predict-lang-region') return responses.q_pred_lang_region != null;
+  if (id === 's-predict-lang-country') return responses.q_pred_lang_country != null;
+  if (id === 's-aspirations') return responses.q_studyKnown != null;
+  return true;
+}
+
+function show(id) {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+
+  // Tone — top bar dark for hero stages
+  const tone = el?.dataset.tone;
+  document.getElementById('topbar').classList.toggle('dark', tone === 'dark');
+  document.getElementById('progressTrack').classList.toggle('dark', tone === 'dark');
+
+  // Update step count + progress
+  const total = computeVisibleTotal();
+  const pos = computeCurrentPos();
+  document.getElementById('stepCount').textContent = `${pos} / ${total}`;
+  document.getElementById('progressFill').style.width = `${(pos / total) * 100}%`;
+
+  // Update Next button enabled state
+  document.getElementById('nextBtn').disabled = !isStageAnswered(id);
+
+  // Update Next button label
+  const isLast = id === 's-final';
+  document.getElementById('nextBtn').textContent = isLast ? '🏁 Finalizar' : 'Continuar';
+
+  // Hide back on first stage
+  document.getElementById('backBtn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+  // Stage-specific renders
+  if (id === 's-reveal-math') renderMathReveal();
+  if (id === 's-reveal-lang') renderLangReveal();
+  if (id === 's-coach') renderCoach();
+  if (id === 's-interests-bot') renderInterestsBot();
+  if (id === 's-tienes-talento') renderTienesTalento();
+  if (id === 's-eligible-control') document.getElementById('eligControlName').textContent = PARTICIPANT.first_name;
+  if (id === 's-not-eligible') document.getElementById('notEligName').textContent = PARTICIPANT.first_name;
+  if (id === 's-welcome') document.getElementById('welcomeTitle').textContent = `¡Felicidades, ${PARTICIPANT.first_name}!`;
+  if (id === 's-identity-confirm') {
+    document.getElementById('idName').textContent = `${PARTICIPANT.first_name} ${PARTICIPANT.last_name || ''}`;
+    document.getElementById('idSchool').textContent = PARTICIPANT.school_name;
+    document.getElementById('idRegion').textContent = PARTICIPANT.region;
+  }
+  if (id === 's-predict-math-school') document.getElementById('pmsSchool').textContent = PARTICIPANT.school_name;
+  if (id === 's-predict-math-region') document.getElementById('pmrRegion').textContent = PARTICIPANT.region;
+  if (id === 's-predict-lang-school') document.getElementById('plsSchool').textContent = PARTICIPANT.school_name;
+  if (id === 's-predict-lang-region') document.getElementById('plrRegion').textContent = PARTICIPANT.region;
+  if (id === 's-video-top-1') document.getElementById('vt1Desc').textContent = `${PARTICIPANT.first_name}, perteneces al 1% de estudiantes con mejor desempeño en las Pruebas Nacionales. Esto es excepcional. Mira este mensaje especial para ti.`;
+  if (id === 's-video-top-5') document.getElementById('vt5Desc').textContent = `${PARTICIPANT.first_name}, tu desempeño te ubica entre el 5% mejor del país. Esto es sobresaliente — un nivel académico al que muy pocos llegan.`;
+  if (id === 's-video-top-10') document.getElementById('vt10Desc').textContent = `${PARTICIPANT.first_name}, has demostrado un nivel académico excelente — entre los mejores 10% del país. Esto abre puertas reales.`;
+  if (id === 's-video-top-20') document.getElementById('vt20Desc').textContent = `${PARTICIPANT.first_name}, tu desempeño es muy bueno — entre los mejores 20% del país. Esto significa más opciones para tu futuro.`;
+  if (id === 's-completion') document.getElementById('completionTitle').textContent = `¡Lo lograste, ${PARTICIPANT.first_name}!`;
+  if (id === 's-certificate') {
+    document.getElementById('certName').textContent = `${PARTICIPANT.first_name} ${PARTICIPANT.last_name || 'González'}`;
+    const today = new Date().toLocaleDateString('es-DO', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('certDate').innerHTML = `Fecha de finalización: <strong>${today}</strong>`;
+  }
+  if (id === 's-final') document.getElementById('finalTitle').textContent = `Gracias, ${PARTICIPANT.first_name}`;
+}
+
+function computeVisibleTotal() {
+  // Treatment arm: 22 base screens + 1 tier video = 23.
+  // Control arm: 22 (no tier video).
+  // Not eligible: skip apply + apply-steps + tier video = 20.
+  if (demoMode === 'not-eligible') return 20;
+  if (isTreatmentArm()) return 23;
+  return 22; // talent-control
+}
+function computeCurrentPos() {
+  return Math.min(idx + 1, computeVisibleTotal());
+}
+
+function next() {
+  const cur = getCurrentStageId();
+  // Virtual slots that resolve to null (identity-check yes path, tier-video for
+  // non-treatment arms) auto-advance without requiring an answer.
+  if (cur === null) {
+    idx += 1;
+    return show(getCurrentStageId());
+  }
+  if (!isStageAnswered(cur)) return;
+
+  let nextIdx = idx + 1;
+  if (stages[idx] === 's-talent-branch' && demoMode === 'not-eligible') {
+    // not-eligible: skip tier-video + apply + apply-steps = 3 slots
+    nextIdx = idx + 4;
+  }
+  if (nextIdx >= stages.length) return;
+  idx = nextIdx;
+  // Hop past virtual no-op slots
+  while (
+    stages[idx] === 's-identity-check' && responses.q_identity !== 'no' ||
+    stages[idx] === 's-tier-video' && !isTreatmentArm()
+  ) {
+    idx += 1;
+  }
+  show(getCurrentStageId());
+}
+
+function back() {
+  if (idx === 0) return;
+  let prevIdx = idx - 1;
+  // Treat the multi-slot skip for not-eligible symmetrically going back.
+  if (stages[idx] === 's-coach' && demoMode === 'not-eligible') {
+    prevIdx = idx - 4;
+  }
+  idx = Math.max(0, prevIdx);
+  // Hop past virtual no-op slots
+  while (
+    idx > 0 && (
+      stages[idx] === 's-identity-check' && responses.q_identity !== 'no' ||
+      stages[idx] === 's-tier-video' && !isTreatmentArm()
+    )
+  ) {
+    idx -= 1;
+  }
+  show(getCurrentStageId());
+}
+
+function renderInterestsBot() {
+  const greeting = `Hola ${PARTICIPANT.first_name}, antes de ver tus resultados, queremos conocerte un poco mejor. ¿Qué áreas te llaman la atención — carreras, materias del colegio, cosas que haces en tu tiempo libre? Y también: ¿qué estrategia tienes para después del bachillerato?`;
+  document.getElementById('interestsGreeting').textContent = greeting;
+}
+
+function renderTienesTalento() {
+  document.getElementById('talentName').textContent = PARTICIPANT.first_name;
+  const maxP = Math.max(
+    PARTICIPANT.percentile_school_math_5y,
+    PARTICIPANT.percentile_region_math,
+    PARTICIPANT.percentile_country_math,
+    PARTICIPANT.percentile_school_lang_5y,
+    PARTICIPANT.percentile_region_lang,
+    PARTICIPANT.percentile_country_lang,
+  );
+  document.getElementById('talentTopPct').textContent = String(100 - maxP);
+  document.getElementById('talentRegion').textContent = PARTICIPANT.region;
+}
+
+function renderMathReveal() {
+  const data = [
+    { ctxId: 'School', actualPct: PARTICIPANT.percentile_school_math_5y, guessKey: 'q_pred_math_school', actualEl: 'mathSchoolActual', guessEl: 'mathSchoolGuess', pctEl: 'mathSchoolPct', deltaEl: 'mathSchoolDelta' },
+    { ctxId: 'Region', actualPct: PARTICIPANT.percentile_region_math, guessKey: 'q_pred_math_region', actualEl: 'mathRegionActual', guessEl: 'mathRegionGuess', pctEl: 'mathRegionPct', deltaEl: 'mathRegionDelta' },
+    { ctxId: 'Country', actualPct: PARTICIPANT.percentile_country_math, guessKey: 'q_pred_math_country', actualEl: 'mathCountryActual', guessEl: 'mathCountryGuess', pctEl: 'mathCountryPct', deltaEl: 'mathCountryDelta' },
+  ];
+  document.getElementById('mathScorePill').textContent = `Puntaje: ${PARTICIPANT.score_math}`;
+  data.forEach((d, i) => {
+    const guess = responses[d.guessKey] || 50;
+    document.getElementById(d.pctEl).textContent = `Top ${100 - d.actualPct}%`;
+    document.getElementById(d.deltaEl).textContent = `Tu predicción: top ${100 - guess}%`;
+    document.getElementById(d.guessEl).style.width = `${guess}%`;
+    document.getElementById(d.actualEl).style.width = `0%`;
+    setTimeout(() => {
+      document.getElementById(d.actualEl).style.width = `${d.actualPct}%`;
+    }, 300 + i * 250);
+  });
+}
+
+function renderLangReveal() {
+  const data = [
+    { actualPct: PARTICIPANT.percentile_school_lang_5y, guessKey: 'q_pred_lang_school', actualEl: 'langSchoolActual', guessEl: 'langSchoolGuess', pctEl: 'langSchoolPct', deltaEl: 'langSchoolDelta' },
+    { actualPct: PARTICIPANT.percentile_region_lang, guessKey: 'q_pred_lang_region', actualEl: 'langRegionActual', guessEl: 'langRegionGuess', pctEl: 'langRegionPct', deltaEl: 'langRegionDelta' },
+    { actualPct: PARTICIPANT.percentile_country_lang, guessKey: 'q_pred_lang_country', actualEl: 'langCountryActual', guessEl: 'langCountryGuess', pctEl: 'langCountryPct', deltaEl: 'langCountryDelta' },
+  ];
+  document.getElementById('langScorePill').textContent = `Puntaje: ${PARTICIPANT.score_lang}`;
+  data.forEach((d, i) => {
+    const guess = responses[d.guessKey] || 50;
+    document.getElementById(d.pctEl).textContent = `Top ${100 - d.actualPct}%`;
+    document.getElementById(d.deltaEl).textContent = `Tu predicción: top ${100 - guess}%`;
+    document.getElementById(d.guessEl).style.width = `${guess}%`;
+    document.getElementById(d.actualEl).style.width = `0%`;
+    setTimeout(() => {
+      document.getElementById(d.actualEl).style.width = `${d.actualPct}%`;
+    }, 300 + i * 250);
+  });
+}
+
+function renderCoach() {
+  const greeting = `Hola ${PARTICIPANT.first_name}, vi tus resultados. Sacaste ${PARTICIPANT.score_math} en matemáticas y ${PARTICIPANT.score_lang} en lengua española — buenos resultados, especialmente en tu escuela donde quedaste en el top ${100 - PARTICIPANT.percentile_school_math_5y}%.`;
+  document.getElementById('chatGreeting').textContent = greeting;
+
+  const elig = PARTICIPANT.scholarship_eligible ? 'tu elegibilidad para beca' : 'tus resultados';
+  const response = `Con tus puntajes actuales y ${elig}, hay varias instituciones donde aplicar tiene sentido. ¿Quieres que te muestre opciones en ${PARTICIPANT.region}, o estarías abierta a otras provincias?`;
+  document.getElementById('chatResponse').textContent = response;
+}
+
+// ============= RADIO HANDLERS =============
+document.querySelectorAll('.radio-list').forEach(list => {
+  list.addEventListener('click', (e) => {
+    const item = e.target.closest('.radio-item');
+    if (!item) return;
+    const question = list.dataset.question;
+    const value = item.dataset.value;
+    list.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+    item.classList.add('selected');
+    responses[question] = isNaN(Number(value)) ? value : Number(value);
+    // Refresh next button state
+    document.getElementById('nextBtn').disabled = !isStageAnswered(getCurrentStageId());
+  });
+});
+
+// ============= NAV =============
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('backBtn').addEventListener('click', back);
+
+// ============= DEV PANEL =============
+document.getElementById('devTreatment').addEventListener('change', (e) => {
+  demoMode = e.target.value; // 'talent-treatment' | 'talent-control' | 'not-eligible'
+  PARTICIPANT = PARTICIPANTS[demoMode] || PARTICIPANTS['talent-treatment'];
+  // Re-render current screen so personalization updates
+  show(getCurrentStageId());
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  idx = 0;
+  for (const k in responses) delete responses[k];
+  document.querySelectorAll('.radio-item.selected').forEach(i => i.classList.remove('selected'));
+  show(getCurrentStageId());
+});
+
+// Keyboard: arrows
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter') next();
+  if (e.key === 'ArrowLeft') back();
+});
+
+// Initial render
+show(getCurrentStageId());
+</script>
+
+</body>
+</html>
